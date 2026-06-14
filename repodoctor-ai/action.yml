@@ -1,0 +1,88 @@
+name: RepoDoctor AI Scanner
+description: AI-era repository security, quality, and compliance scanner
+author: RepoDoctor Team
+
+inputs:
+  path:
+    description: Target repository path (default current directory)
+    required: false
+    default: '.'
+  format:
+    description: Output format (markdown or json)
+    required: false
+    default: 'markdown'
+  fail-on-critical:
+    description: Fail CI if critical findings detected
+    required: false
+    default: 'true'
+  output-file:
+    description: Optional output file path
+    required: false
+    default: ''
+  python-version:
+    description: Python version to use
+    required: false
+    default: '3.11'
+
+outputs:
+  score:
+    description: Repository health score (0-100)
+    value: ${{ steps.scan.outputs.score }}
+  report:
+    description: Path to generated report
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install RepoDoctor AI
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install repodoctor-ai
+
+    - name: Run RepoDoctor AI Scanner
+      id: scan
+      shell: bash
+      run: |
+        OUTPUT_FILE="${{ inputs.output-file }}"
+        if [ -z "$OUTPUT_FILE" ]; then
+          OUTPUT_FILE="repodoctor-report.${{ inputs.format }}"
+        fi
+        
+        repodoctor-ai \
+          --path "${{ inputs.path }}" \
+          --format "${{ inputs.format }}" \
+          --output "$OUTPUT_FILE"
+        
+        RESULT=$?
+        echo "report=$OUTPUT_FILE" >> $GITHUB_OUTPUT
+        
+        # Extract score from report
+        if [ "${{ inputs.format }}" = "markdown" ]; then
+          SCORE=$(grep -oP 'Score: \K[0-9]+' "$OUTPUT_FILE" || echo "0")
+        else
+          SCORE=$(python -c "import json; print(json.load(open('$OUTPUT_FILE')).get('score', 0))" || echo "0")
+        fi
+        echo "score=$SCORE" >> $GITHUB_OUTPUT
+        
+        exit $RESULT
+
+    - name: Upload Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: repodoctor-report
+        path: ${{ steps.scan.outputs.report }}
+
+    - name: Check Critical Findings
+      if: ${{ inputs.fail-on-critical == 'true' && failure() }}
+      shell: bash
+      run: |
+        echo "❌ RepoDoctor AI found critical security issues"
+        exit 1

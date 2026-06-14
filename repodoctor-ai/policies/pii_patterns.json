@@ -1,0 +1,8 @@
+{
+  "patterns": [
+    "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+    "\\b\\d{16}\\b",
+    "\\b[A-Z]{1,2}\\d{6,8}\\b"
+  ],
+  "notes": "Extend this policy for your local privacy and CJIS constraints."
+}

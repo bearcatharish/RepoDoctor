@@ -1,0 +1,78 @@
+Metadata-Version: 2.4
+Name: repodoctor-ai
+Version: 0.1.0
+Summary: AI-era repository doctor for security, quality, reliability, and compliance checks
+Author: RepoDoctor Team
+License: 
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# RepoDoctor AI
+
+RepoDoctor AI is a new repository health and security scanner designed for modern codebases that use AI, cloud services, and external APIs.
+
+It is built as a pluggable engine that checks your repository for risks across:
+
+- Security and AI safety
+- Data leakage and sensitive logging
+- External API hardening
+- Software supply chain and dependency posture
+- Test and reliability maturity
+- Cloud and infrastructure controls
+- Architecture and code quality signals
+
+## Controls Covered
+
+The scanner maps to your requested control set, including:
+
+- Secrets, CVEs, license compliance
+- AuthN/AuthZ, SQL injection, XSS
+- Dependency health, dependency pinning, supply chain security
+- Unit tests, integration tests, coverage
+- Logging, monitoring, alerting, OpenTelemetry
+- Retry policies, timeouts, circuit breakers, health checks
+- Key Vault usage, RBAC, managed identity
+- IaC validation, container scan, SBOM
+- PII detection, CJIS controls, tenant isolation, RLS validation
+- API security, OpenAPI documentation
+- Architecture patterns, code duplication, dead code, complexity
+- N+1 queries, index validation, performance bottlenecks, caching
+- Branch protections, PR reviews, commit signing, secret rotation
+- Feature flags, rollback support, backup validation, DR readiness
+- AI/LLM safety checks, cost optimization checks
+
+## Quick Start
+
+1. Create a virtual environment and install:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+2. Scan a repository:
+
+```bash
+repodoctor-ai --path /path/to/repo --format markdown
+```
+
+3. Export reports:
+
+```bash
+repodoctor-ai --path /path/to/repo --format markdown --output report.md
+repodoctor-ai --path /path/to/repo --format json --output report.json
+```
+
+## Notes on Detection
+
+- Some controls are detected directly via static heuristics.
+- Some controls are marked as warning when explicit implementation signals are missing.
+- For high-assurance environments, integrate runtime scanners and cloud control-plane checks in CI/CD.
+
+## Next Enhancements
+
+- Add plugin adapters for Semgrep, Trivy, CodeQL, Gitleaks, and OSV.
+- Add policy-as-code gates per environment (dev, stage, prod).
+- Add provider modules for Azure, AWS, and GCP control-plane verification.
+- Add trend history and diff reports between commits/PRs.

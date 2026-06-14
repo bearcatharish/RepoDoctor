@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repodoctor-ai"
+version = "0.1.0"
+description = "AI-era repository doctor for security, quality, reliability, and compliance checks"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "RepoDoctor Team" }]
+# license intentionally left unset — project owner will add desired license
+dependencies = []
+
+[project.scripts]
+repodoctor-ai = "repodoctor_ai.cli:main"
+
+[tool.setuptools]
+packages = ["repodoctor_ai", "repodoctor_ai.checks"]

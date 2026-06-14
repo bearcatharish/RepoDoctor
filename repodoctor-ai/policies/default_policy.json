@@ -1,0 +1,12 @@
+{
+  "fail_on": {
+    "critical": 1,
+    "high": 5,
+    "medium": 10
+  },
+  "exclude_checks": [],
+  "exclude_tags": [
+    "info"
+  ],
+  "notes": "Customize these thresholds for your organization's risk tolerance. Set critical to 0 for zero-trust, or increase high/medium for relaxed gates."
+}
